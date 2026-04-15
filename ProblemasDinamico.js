@@ -1,0 +1,1 @@
+export { generarProblemaDinamico } from './problema_matematico.js';

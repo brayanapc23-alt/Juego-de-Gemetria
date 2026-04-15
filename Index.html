@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Geometría</title>
+    <link rel="stylesheet" href="Diseño/style.css">
+</head>
+<body>
+<div class="game-container">
+    <div class="main-area">
+
+        <!-- Área de construcción -->
+        <div class="construction-area">
+            <canvas id="constructionCanvas" width="550" height="550"></canvas>
+        </div>
+
+        <!-- Panel lateral -->
+        <div class="pieces-panel">
+            <div class="pieces-title">📐 Piezas Geométricas</div>
+            <div class="pieces-grid" id="piecesGrid"></div>
+
+            <div class="info-panel">
+                <div class="level-info">
+                    <div class="vidas-info">
+                        <span>Vidas: </span>
+                        <span id="vidasContainer"></span>
+                    </div>
+                    <span>🎯 NIVEL</span>
+                    <span class="level-number" id="levelNumber">1</span>
+                    <span>/ 5</span>
+                </div>
+                <div class="current-challenge" id="challengeName">🏠 Construye una Casa</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="score">⭐ Puntos: <span id="scoreValue">0</span></div>
+                <div class="difficulty" id="difficultyTag">🟢 FÁCIL</div>
+                <button id="resetBtn">🔄 Reiniciar Nivel</button>
+                <button id="nextLevelBtn" class="hidden">➡️ Siguiente Nivel</button>
+                <div class="message" id="message">✨ Arrastra piezas al área ✨</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal matemático -->
+<div id="mathModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>📐 <span id="modalTitle">Problema Geométrico</span></h2>
+            <!-- ✅ close-btn en minúscula -->
+            <span class="close-btn" id="closeModal">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="formula-card" id="formulaCard">
+                <button id="verFormulaBtn" class="ver-formula-btn">
+                    📐 Ver Fórmula
+                </button>
+                <div class="formula-text" id="formulaText">
+                    <h3>📖 Fórmula</h3>
+                    <p id="formulaDisplay"></p>
+                </div>
+            </div>
+            <div class="problem-statement" id="problemStatement">
+                <p id="problemText"></p>
+            </div>
+            <div class="input-area">
+                <input type="number" id="answerInput" placeholder="Escribe tu respuesta...">
+                <button id="submitAnswer">✅ Verificar Respuesta</button>
+            </div>
+            <div class="feedback" id="feedback"></div>
+        </div>
+    </div>
+</div>
+<div id="formulaModal" class="modal-formula">
+    <div class="modal-formula-content">
+        <div class="modal-formula-header">
+            <h3 id="formulaModalTitle">📐 Fórmula</h3>
+            <span class="close-formula-btn" id="closeFormulaModal">&times;</span>
+        </div>
+        <div class="modal-formula-body">
+            <img id="formulaModalImg" src="" alt="Fórmula" 
+                style="width:100%; height:auto; display:block; border-radius:10px; cursor:zoom-in; transition: width 0.3s ease;">
+            <p style="text-align:center; color:#ffcc80; font-size:12px; margin-top:8px;">
+                Ampliar 🔍🔍
+            </p>    
+        </div>
+    </div>
+</div>
+<script type="module" src="Ejecucion/main.js"></script>
+</body>
+</html>
